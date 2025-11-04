@@ -50,8 +50,7 @@ ee_maxValue <- function(image, mode = "Rectangle", sample_size = 1000) {
     ee_geom <- rgee::ee_as_sf(image$geometry()) %>% rgee::sf_as_ee(geodesic = FALSE)
 
     # get max values
-    rgee::ee$Image$reduceRegion(
-      image = image,
+    image$reduceRegion(
       reducer = rgee::ee$Reducer$max(),
       geometry = ee_geom$geometry(),
       scale = 1000,
@@ -65,8 +64,7 @@ ee_maxValue <- function(image, mode = "Rectangle", sample_size = 1000) {
       sf::st_cast("MULTIPOINT", ids = 1) %>%
       rgee::sf_as_ee()
 
-    rgee::ee$Image$reduceRegion(
-      image = image,
+    image$reduceRegion(
       reducer = rgee::ee$Reducer$max(),
       geometry = sample_points,
       bestEffort = TRUE
@@ -90,8 +88,7 @@ ee_minValue <- function(image, mode = "Rectangle", sample_size = 1000) {
     ee_geom <- rgee::ee_as_sf(image$geometry()) %>% rgee::sf_as_ee(geodesic = FALSE)
 
     # get max values
-    rgee::ee$Image$reduceRegion(
-      image = image,
+    image$reduceRegion(
       reducer = rgee::ee$Reducer$min(),
       geometry = ee_geom$geometry(),
       bestEffort = TRUE
@@ -104,8 +101,7 @@ ee_minValue <- function(image, mode = "Rectangle", sample_size = 1000) {
       sf::st_cast("MULTIPOINT", ids = 1) %>%
       rgee::sf_as_ee()
 
-    rgee::ee$Image$reduceRegion(
-      image = image,
+    image$reduceRegion(
       reducer = rgee::ee$Reducer$min(),
       geometry = sample_points,
       bestEffort = TRUE
